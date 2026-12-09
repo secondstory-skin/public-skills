@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Months Built</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Year-in-review story cards. All content comes from window.DATA (see data.example.json).
+   ?story=N shows card N alone at 9:16 for video frames. */
+:root{--bg:#0e0c12;--ink:#f6f2ea;--mute:#a8a1b3;--coral:#ff5a3c;--cobalt:#2f55ff;--sun:#ffd23f;--pink:#ff8fc0;--deep:#1b1724;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font:900 clamp(36px,6vw,64px)/1 Unbounded,system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+.mast p{margin:0;color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:4/5;min-height:420px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.card>svg.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.k{font-size:15px;font-weight:500;opacity:.9}
+.big{font:900 clamp(48px,6.4vw,80px)/.9 Unbounded,system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.mid{font:800 clamp(28px,3.4vw,38px)/1.02 Unbounded,system-ui,sans-serif;letter-spacing:-.03em}
+.card p{margin:8px 0 0;font-size:16px;line-height:1.4}
+.coral{background:var(--coral);color:#160c08}.cobalt{background:var(--cobalt);color:#fff}.sun{background:var(--sun);color:#1a1405}.pink{background:var(--pink);color:#1f0b16}.deep{background:var(--deep);color:var(--ink)}
+.list{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}
+.list li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.list li::before{counter-increment:n;content:counter(n);font:800 22px/1 Unbounded,sans-serif}
+.list b{font-weight:700;font-size:17px}.list li:first-child b{font-size:20px}
+.list span{white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px}
+.bars div{flex:1;background:currentColor;border-radius:4px 4px 0 0;position:relative;min-height:3px}
+.bars span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:28px}
+.fig{position:relative;flex:1;min-height:190px;margin:10px 0 4px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 12px "Schibsted Grotesk",sans-serif}
+.wide{grid-column:span 2;aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto 1fr;column-gap:26px}
+.wide>.k{grid-column:1;grid-row:1}.wide>.txt{grid-column:1;grid-row:2;align-self:end}
+.wide>.books{grid-column:2;grid-row:1/3;margin:0;min-height:400px}
+.wide .big{font-size:clamp(38px,3.6vw,50px)}
+@media(max-width:620px){.wide{grid-column:auto;display:flex}.wide>.books{min-height:380px;margin-top:14px}}
+.books text{font:600 12px "Schibsted Grotesk",sans-serif}
+.notes{color:var(--mute);font-size:14px;max-width:86ch;padding-left:18px}.notes li{margin-bottom:5px}
+@media(prefers-reduced-motion:no-preference){.card>svg.art g{animation:drift 40s linear infinite;transform-origin:50% 55%}@keyframes drift{to{transform:rotate(360deg)}}}
+/* story mode: 432x768 CSS rendered at 2.5x = 1080x1920 */
+.story,.story body{width:432px;height:768px;overflow:hidden}
+.story header,.story footer{display:none}.story main{padding:0}.story .grid{display:block;margin:0}
+.story .card{display:none;width:432px;height:768px;aspect-ratio:auto;border-radius:0;padding:78px 30px 44px;min-height:0}
+.story .card.on{display:flex;flex-direction:column;justify-content:space-between}
+.story .card.wide.on{justify-content:flex-start}
+.story .k{font-size:17px}.story .big{font-size:82px}.story .wide .big{font-size:60px;margin-top:18px}.story .mid{font-size:38px}
+.story .card p{font-size:19px}.story .list b{font-size:21px}.story .list li{padding:12px 0}.story .list span{font-size:16px}
+.story .wide>.books{flex:1;min-height:0;margin-top:22px}
+.story .brand{position:absolute;left:30px;top:34px;font:700 14px "Schibsted Grotesk",sans-serif;opacity:.85}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap mast"><h1 id="title"></h1><p id="subtitle"></p></div></header>
+<main class="band"><div class="wrap grid" id="grid"></div></main>
+<footer class="band" style="padding-top:0"><div class="wrap"><ul class="notes" id="notes"></ul></div></footer>
+<script>
+/*__DATA__*/
+</script>
+<script>
+{
+const D=window.DATA;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short=v=>v>=1e9?(v/1e9).toFixed(1).replace(/\.0$/,"")+"B":v>=1e6?Math.round(v/1e6)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v);
+const n=v=>Number(v).toLocaleString("en-US");
+const sum=a=>a.reduce((x,y)=>x+y,0);
+document.title=D.title||"Six Months Built";
+document.getElementById("title").textContent=D.title;
+document.getElementById("subtitle").textContent=D.subtitle||"";
+const cards=[];
+const card=(cls,art,html)=>cards.push(`<article class="card ${cls}"${art?` data-art="${art}"`:""}>${html}</article>`);
+const T=D.tokens,L=D.lines,M=D.months;
+card("deep","0,#ff5a3c,#ffd23f",`<div class="k">${esc(D.intro_label||"Your six months, built")}</div><div><div class="mid">${esc(D.intro||`From ${short(T[0])} tokens in ${M[0]} to ${short(T[T.length-1])} in ${M[M.length-1]}.`)}</div><p>${esc(D.intro_sub||"Here's what you and your AI made.")}</p></div>`);
+card("coral","1,#160c08,#ff8fc0",`<div class="k">Tokens put to work</div><div><div class="big">${short(sum(T))}</div><div class="bars" id="tokbars"></div><div class="foot"><span>${n(sum(L))} lines</span>${D.commits?`<span>${n(D.commits)} commits</span>`:""}${D.prs?`<span>${n(D.prs)} PRs</span>`:""}</div></div>`);
+card("deep","2,#2f55ff,#ff8fc0",`<div class="k">The climb</div><div class="mid" style="font-size:clamp(24px,2.6vw,30px)">${esc(D.climb_title||"Look at that curve.")}</div><div class="fig"><svg id="climb" role="img" aria-label="Cumulative share of lines and tokens by month"></svg></div>`);
+card("sun","3,#1a1405,#ff5a3c",`<div class="k">Lines added</div><div><div class="big">${short(sum(L))}</div><p>${esc(D.lines_text||"")}</p></div>`);
+if(D.tools&&D.tools.length)card("cobalt","4,#ffffff,#ffd23f",`<div class="k">Your top tools</div><ol class="list">${D.tools.slice(0,5).map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("")}</ol>`);
+if(D.calls)card("coral","8,#160c08,#2f55ff",`<div class="k">${esc(D.calls.label||"Calls on the record")}</div><div><div class="big">${n(D.calls.count)}</div><p>${esc(D.calls.text||"")}</p></div>`);
+if(D.words)card("pink wide","",`<div class="k">${esc(D.words.label||"You talked it out")}</div><div class="txt"><div class="big">${n(D.words.count)}</div><p>${esc(D.words.text||"")}</p></div><div class="fig books"><svg id="books" role="img" aria-label="A bookshelf where each book's height matches its word count"></svg></div>`);
+card("deep","11,#ff8fc0,#2f55ff",`<div class="k">That's a wrap</div><div><div class="mid">${esc(D.wrap.headline)}</div><p>${esc(D.wrap.text||"")}</p></div>`);
+const grid=document.getElementById("grid");grid.innerHTML=cards.join("");
+document.getElementById("notes").innerHTML=(D.notes||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+
+const tb=document.getElementById("tokbars"),mt=Math.max(...T);
+tb.innerHTML=T.map((v,i)=>`<div style="height:${Math.max(3,v/mt*100)}%"><span>${esc(M[i])}</span></div>`).join("");
+
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+document.querySelectorAll(".card[data-art]").forEach(el=>{const [idx,c1,c2]=el.dataset.art.split(",");seed=+idx*7919+13;const W=400,H=500,cx=W*(.3+rnd()*.5),cy=H*(.35+rnd()*.45);const ks=[2,3,5,7].map(k=>({k,a:6+rnd()*18,p:rnd()*6.28}));let paths="";const N=16;
+for(let r=0;r<N;r++){const base=30+r*26;let d="";for(let t=0;t<=96;t++){const th=t/96*6.2832;let rr=base;ks.forEach(o=>rr+=o.a*(.4+r/N)*Math.sin(o.k*th+o.p+r*.18));d+=(t?"L":"M")+(cx+rr*Math.cos(th)).toFixed(1)+","+(cy+rr*Math.sin(th)*1.08).toFixed(1)}
+paths+=`<path d="${d}Z" fill="none" stroke="url(#g${idx})" stroke-width="${r%4===0?2.4:1.2}" opacity="${(.18+.42*(1-r/N)).toFixed(2)}"/>`}
+el.insertAdjacentHTML("afterbegin",`<svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><g>${paths}</g></svg>`)});
+
+const cs=document.getElementById("climb");
+const cum=a=>{const t=sum(a);let s=0;return a.map(v=>(s+=v)/t)};
+const drawClimb=()=>{const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;const k=M.length-1,L0=34,R=58,Tp=8,B=22,pw=W-L0-R,ph=H-Tp-B,x=i=>L0+i/k*pw,y=v=>Tp+ph-v*ph;let s="";
+[0,.5,1].forEach(v=>{s+=`<line x1="${L0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity=".15"/><text x="${L0-6}" y="${y(v)+4}" text-anchor="end" style="fill:#a8a1b3">${v*100}%</text>`});
+[[L,"#ffd23f","Lines"],[T,"#ff5a3c","Tokens"]].forEach(([a,c,l],j)=>{const cc=cum(a);s+=`<path d="M${x(0)},${y(0)} ${cc.map((v,i)=>`L${x(i)},${y(v)}`).join(" ")} L${x(k)},${y(0)}Z" fill="${c}" opacity=".12"/><polyline points="${cc.map((v,i)=>x(i)+","+y(v)).join(" ")}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><text x="${x(k)+8}" y="${y(1)+4+j*16}" style="fill:${c};font-weight:700">${l}</text>`});
+M.forEach((m,i)=>{s+=`<text x="${x(i)}" y="${H-4}" text-anchor="middle" style="fill:#a8a1b3">${esc(m)}</text>`});
+if(D.climb_note){const i=D.climb_note.month_index,ct=cum(T);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(1)}" y2="${y(0)}" stroke="#f6f2ea" stroke-opacity=".5" stroke-dasharray="3 4"/><circle cx="${x(i)}" cy="${y(ct[i])}" r="4" fill="#ff5a3c"/><text x="${x(i)-8}" y="${y(.93)}" text-anchor="end" style="fill:#ff5a3c;font-weight:700">${Math.round(ct[i]*100)}% by end of ${esc(M[i])}</text>${D.climb_note.text?`<text x="${x(i)-8}" y="${y(.93)+16}" text-anchor="end" style="fill:#f6f2ea">${esc(D.climb_note.text)}</text>`:""}`}
+cs.innerHTML=s};
+const roClimb=new ResizeObserver(drawClimb);roClimb.observe(cs);
+
+const bk=document.getElementById("books");
+if(bk){const BOOKS=[...D.words.books.map(b=>[b[0],b[1]]),[D.words.you_label||"You",D.words.count,1]].sort((p,q)=>p[1]-q[1]);
+const PAL=[["#2f55ff","#fff"],["#c9852b","#1f0b16"],["#f6f2ea","#1f0b16"],["#ffd23f","#1f0b16"],["#2e4a3a","#f6f2ea"],["#7a1f2b","#f6f2ea"],["#5b4bd6","#fff"]];
+const drawBooks=()=>{const W=bk.clientWidth,H=bk.clientHeight;if(!W)return;const post=12,topB=12,plank=H-44,plankH=12,inner=W-post*2,maxH=plank-topB-16,gap=Math.max(5,W*.014),nb=BOOKS.length;
+const wid=BOOKS.map((b,i)=>b[2]?1.2:[.9,1,1.05,.95,1.15,1.1,1][i%7]),tw=sum(wid),unit=Math.min((inner-28-gap*(nb-1))/tw,84);let x=post+(inner-unit*tw-gap*(nb-1))/2;const mx=Math.max(...BOOKS.map(b=>b[1]));let pi=0;
+let o=`<defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3128"/><stop offset="1" stop-color="#2e1d18"/></linearGradient></defs><rect width="${W}" height="${plank+plankH}" rx="6" fill="url(#wood)"/>`;
+for(let g=0;g<14;g++){const gx=post+((g*37)%100)/100*inner;o+=`<line x1="${gx}" x2="${gx+((g%3)-1)*6}" y1="${topB}" y2="${plank}" stroke="#fff" stroke-opacity=".035" stroke-width="${1+g%2}"/>`}
+o+=`<rect width="${W}" height="${topB}" rx="4" fill="#8a5a3c"/><rect x="0" y="0" width="${post}" height="${plank+plankH}" fill="#7a4e33"/><rect x="${W-post}" y="0" width="${post}" height="${plank+plankH}" fill="#7a4e33"/>`;
+BOOKS.forEach((b,i)=>{const w=unit*wid[i],h=b[1]/mx*maxH,y=plank-h,cx=x+w/2,you=b[2],[fill,ink]=you?["#ff8fc0","#1f0b16"]:PAL[pi++%PAL.length];
+o+=`<rect x="${x+3}" y="${y+3}" width="${w}" height="${h-3}" rx="3" fill="#000" opacity=".3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}"/><rect x="${x}" y="${y+8}" width="${w}" height="2" fill="${ink}" opacity=".35"/><rect x="${x}" y="${plank-10}" width="${w}" height="2" fill="${ink}" opacity=".35"/><rect x="${x+w-5}" y="${y}" width="5" height="${h}" fill="#000" opacity=".12"/>`;
+o+=h>b[0].length*6.8+26?`<text transform="translate(${cx+4},${y+h/2}) rotate(-90)" text-anchor="middle" style="fill:${ink};font-weight:${you?800:600}">${esc(b[0])}</text>`:`<text transform="translate(${cx+4},${y-7}) rotate(-90)" style="fill:#f6f2ea">${esc(b[0])}</text>`;
+o+=`<text x="${cx}" y="${H-8}" text-anchor="middle" style="fill:#1f0b16;font-weight:${you?800:500}">${short(b[1])}</text>`;x+=w+gap});
+o+=`<rect x="0" y="${plank}" width="${W}" height="${plankH}" rx="2" fill="#a46c46"/><rect x="0" y="${plank+plankH-4}" width="${W}" height="4" fill="#6b4329"/>`;bk.innerHTML=o};
+const roBooks=new ResizeObserver(drawBooks);roBooks.observe(bk)}
+
+const st=+(new URLSearchParams(location.search).get("story")||0);
+if(st){document.documentElement.classList.add("story");const c=document.querySelectorAll(".card")[st-1];if(c){c.classList.add("on");const b=document.createElement("div");b.className="brand";b.textContent=D.brand||D.title;c.append(b)}}
+window.CARD_COUNT=cards.length;
+}
+</script>
+</body>
+</html>

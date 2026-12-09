@@ -1,0 +1,45 @@
+{
+  "title": "Six months built",
+  "subtitle": "June 1 to November 30 · sample numbers",
+  "brand": "Six months built",
+  "months": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+  "tokens": [3200000, 18500000, 41000000, 52000000, 88000000, 160000000],
+  "lines": [42000, 30500, 51000, 64000, 78000, 121000],
+  "commits": 1240,
+  "prs": 212,
+  "intro": "From 3M tokens in June to 160M in November.",
+  "intro_sub": "Here's what you and your AI made between June and November.",
+  "climb_title": "Almost half the tokens landed in November.",
+  "climb_note": { "month_index": 4, "text": "Shipped v1" },
+  "lines_text": "251K lines of writing and 135K lines of code.",
+  "tools": [
+    ["Git + GitHub", "9,410 runs"],
+    ["Python", "4,880 scripts"],
+    ["Google Chrome", "1,920 actions"],
+    ["Claude Code", "640 sessions"],
+    ["Notion", "1,105 pages"]
+  ],
+  "calls": { "label": "Calls on the record", "count": 148, "text": "calls recorded, turned into notes, actions and docs." },
+  "words": {
+    "label": "You talked it out",
+    "count": 190000,
+    "text": "words dictated by voice. That's Dune, cover to cover.",
+    "you_label": "You, by voice",
+    "books": [
+      ["The Hobbit", 95356],
+      ["Dune", 188000],
+      ["Moby-Dick", 209117],
+      ["War and Peace", 587287]
+    ]
+  },
+  "wrap": {
+    "headline": "You went from an idea to 386,500 lines in six months.",
+    "text": "Imagine what the next six months hold. See you in January."
+  },
+  "notes": [
+    "Sample numbers. Replace them with your own.",
+    "Tokens are output, input and cache writes from Claude Code logs; cache reads are left out.",
+    "Lines are lines added across your repos; lockfiles and bulk imports are left out.",
+    "Book lengths are approximate."
+  ]
+}
